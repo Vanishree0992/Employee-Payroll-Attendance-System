@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Record Attendance{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Record Attendance</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          {{ form.employee.label_tag }} {{ form.employee }}
+        </div>
+        <div class="col-md-2 mb-3">
+          {{ form.date.label_tag }} {{ form.date }}
+        </div>
+        <div class="col-md-2 mb-3">
+          {{ form.status.label_tag }} {{ form.status }}
+        </div>
+        <div class="col-md-2 mb-3">
+          {{ form.check_in.label_tag }} {{ form.check_in }}
+        </div>
+        <div class="col-md-2 mb-3">
+          {{ form.check_out.label_tag }} {{ form.check_out }}
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-outline-secondary" href="{% url 'payroll:employee_list' %}">Back</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Employees — Payroll{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4">Employees</h1>
+  <div>
+    <a href="{% url 'payroll:employee_add' %}" class="btn btn-primary">Add Employee</a>
+  </div>
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Photo</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Position</th>
+      <th>Salary</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in employees %}
+      <tr>
+        <td style="width:64px">
+          {% if emp.photo %}
+            <img src="{{ emp.photo.url }}" alt="photo" class="img-thumbnail" style="width:64px;height:64px;object-fit:cover;">
+          {% else %}
+            <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width:64px;height:64px;border-radius:4px;">N/A</div>
+          {% endif %}
+        </td>
+        <td>{{ emp.first_name }} {{ emp.last_name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.position }}</td>
+        <td>{{ emp.salary }}</td>
+        <td class="text-end">
+          <a href="{% url 'payroll:employee_edit' emp.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+          <a href="{% url 'payroll:employee_delete' emp.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="text-center">No employees found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

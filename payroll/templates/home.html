@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Home — Payroll System{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-5 fw-bold">Welcome to Payroll & Attendance System</h1>
+  <p class="lead text-muted mb-4">Manage employees, track attendance, and generate salary slips easily.</p>
+  <div class="d-flex justify-content-center gap-3">
+    <a href="{% url 'payroll:employee_list' %}" class="btn btn-primary btn-lg">Manage Employees</a>
+    <a href="{% url 'payroll:payroll_dashboard' %}" class="btn btn-outline-primary btn-lg">View Payroll</a>
+  </div>
+</div>
+
+<div class="row g-4 mt-5">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h5 class="card-title">👨‍💼 Employee Records</h5>
+        <p class="card-text">Easily add, edit, or remove employee information with photos and details.</p>
+        <a href="{% url 'payroll:employee_list' %}" class="btn btn-sm btn-outline-primary">Go</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h5 class="card-title">📅 Attendance Tracking</h5>
+        <p class="card-text">Record daily attendance, check-in/out times, and leave status.</p>
+        <a href="{% url 'payroll:attendance_create' %}" class="btn btn-sm btn-outline-primary">Go</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h5 class="card-title">💰 Payroll</h5>
+        <p class="card-text">Generate monthly salary slips in PDF & Excel formats instantly.</p>
+        <a href="{% url 'payroll:payroll_dashboard' %}" class="btn btn-sm btn-outline-primary">Go</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

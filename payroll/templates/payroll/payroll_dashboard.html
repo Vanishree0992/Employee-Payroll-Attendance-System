@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Payroll Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4">Payroll — {{ month }}/{{ year }}</h1>
+  <div class="d-flex gap-2">
+    <form class="d-flex" method="get">
+      <input type="number" name="month" min="1" max="12" value="{{ month }}" class="form-control me-2" style="width:110px;">
+      <input type="number" name="year" min="2000" max="2100" value="{{ year }}" class="form-control me-2" style="width:120px;">
+      <button class="btn btn-outline-primary">Go</button>
+    </form>
+    <a href="{% url 'payroll:export_payroll_excel' year month %}" class="btn btn-success">Export Excel</a>
+  </div>
+</div>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-light">
+    <tr>
+      <th>Employee</th>
+      <th>Present Days</th>
+      <th>Basic</th>
+      <th>Allowances</th>
+      <th>Deductions</th>
+      <th>Net Pay</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+      <tr>
+        <td>{{ row.employee.first_name }} {{ row.employee.last_name }}</td>
+        <td class="text-center">{{ row.stats.present_days }}</td>
+        <td class="text-end">{{ row.stats.basic }}</td>
+        <td class="text-end">{{ row.stats.allowances }}</td>
+        <td class="text-end">{{ row.stats.deductions }}</td>
+        <td class="text-end fw-bold">{{ row.stats.net }}</td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'payroll:salary_pdf' row.employee.id year month %}">PDF</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="text-center">No data</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
